@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="12.0"
+                   ExtensionBundleId="com.axis.render-notifier"
+                   ExtensionBundleVersion="1.0.0"
+                   ExtensionBundleName="Axis Render Notifier">
+
+    <ExtensionList>
+        <Extension Id="com.axis.render-notifier.panel" Version="1.0.0"/>
+    </ExtensionList>
+
+    <ExecutionEnvironment>
+        <HostList>
+            <!-- AEFT host versions: 14.0 (AE 2017) through 99.9 (future).
+                 AE 2024 = 24.0, AE 2025 = 25.0, AE 2026 = 26.0. -->
+            <Host Name="AEFT" Version="[14.0,99.9]"/>
+        </HostList>
+        <LocaleList>
+            <Locale Code="All"/>
+        </LocaleList>
+        <RequiredRuntimeList>
+            <!-- CEP 12 ships with AE 2024/2025/2026. Earlier AE will fall
+                 back to CEP 11 and the plugin will still load. -->
+            <RequiredRuntime Name="CSXS" Version="9.0"/>
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+
+    <DispatchInfoList>
+        <Extension Id="com.axis.render-notifier.panel">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <ScriptPath>./host/main.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>true</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>Axis Render Notifier</Menu>
+                    <Geometry>
+                        <Size>
+                            <Width>360</Width>
+                            <Height>720</Height>
+                        </Size>
+                        <MinSize>
+                            <Width>320</Width>
+                            <Height>480</Height>
+                        </MinSize>
+                        <MaxSize>
+                            <Width>720</Width>
+                            <Height>1400</Height>
+                        </MaxSize>
+                    </Geometry>
+                    <Icons>
+                        <Icon Type="Normal">./icons/icon-48.png</Icon>
+                        <Icon Type="RollOver">./icons/icon-48.png</Icon>
+                        <Icon Type="DarkNormal">./icons/icon-48.png</Icon>
+                        <Icon Type="DarkRollOver">./icons/icon-48.png</Icon>
+                    </Icons>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+
+</ExtensionManifest>

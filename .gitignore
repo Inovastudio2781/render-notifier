@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.build-installer/
+*.log
+.DS_Store
+.idea/
+.vscode/
+.envrc
+.env
+*.tmp

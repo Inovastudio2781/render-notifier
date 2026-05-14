@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Axis Render Notifier</title>
+    <organization>com.axis</organization>
+
+    <!-- Resources for the installer UI -->
+    <welcome    file="welcome.html"    mime-type="text/html"/>
+    <license    file="LICENSE.txt"     mime-type="text/plain"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+
+    <!-- Branded background — sits behind the installer chrome. -->
+    <background          file="background.png"   alignment="left" scaling="proportional"/>
+    <background-darkAqua file="background.png"   alignment="left" scaling="proportional"/>
+
+    <options
+        customize="never"
+        require-scripts="true"
+        rootVolumeOnly="true"
+        hostArchitectures="x86_64,arm64"/>
+
+    <!-- After install, the conclusion screen offers to open AE. macOS
+         doesn't auto-launch from a .pkg, so we just show next-steps. -->
+
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.axis.render-notifier.installer"/>
+        </line>
+    </choices-outline>
+
+    <choice id="default" title="Axis Render Notifier"/>
+    <choice id="com.axis.render-notifier.installer"
+            visible="false"
+            title="Axis Render Notifier"
+            description="The plugin payload."
+            start_selected="true"
+            start_enabled="false">
+        <pkg-ref id="com.axis.render-notifier.installer"/>
+    </choice>
+
+    <pkg-ref id="com.axis.render-notifier.installer"
+             version="1.0.0"
+             auth="root"
+             onConclusion="none">component.pkg</pkg-ref>
+
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="11.0"/>
+        </allowed-os-versions>
+    </volume-check>
+</installer-gui-script>

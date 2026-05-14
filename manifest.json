@@ -1,0 +1,65 @@
+{
+  "manifestVersion": 5,
+  "id": "com.axis.render-notifier",
+  "name": "Axis Render Notifier",
+  "version": "1.0.0",
+  "main": "src/index.html",
+  "host": [
+    {
+      "app": "AEFT",
+      "minVersion": "24.0.0"
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "axisRenderNotifier",
+      "label": {
+        "default": "Axis Render Notifier"
+      },
+      "minimumSize": { "width": 320, "height": 480 },
+      "preferredDockedSize": { "width": 360, "height": 720 },
+      "icons": [
+        {
+          "width": 24,
+          "height": 24,
+          "path": "icons/icon-24.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium", "lightest", "light", "all"],
+          "species": ["pluginList", "generic"]
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "path": "icons/icon-48.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium", "lightest", "light", "all"],
+          "species": ["pluginList", "generic"]
+        }
+      ]
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "plugin",
+    "network": {
+      "domains": [
+        "https://ntfy.sh",
+        "https://api.pushover.net",
+        "https://discord.com",
+        "https://discordapp.com",
+        "https://hooks.slack.com",
+        "https://api.telegram.org"
+      ]
+    }
+  },
+  "icons": [
+    {
+      "width": 96,
+      "height": 96,
+      "path": "icons/icon-96.png",
+      "scale": [1, 2],
+      "theme": ["darkest", "dark", "medium", "lightest", "light", "all"],
+      "species": ["pluginList", "generic"]
+    }
+  ]
+}

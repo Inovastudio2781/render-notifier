@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionList>
+    <Extension Id="com.axis.render-notifier.panel">
+        <HostList>
+            <!-- AEFT remote-debug port. The .debug file is also the trigger
+                 Adobe uses to accept unsigned extensions when CSXS
+                 PlayerDebugMode=1 is set in the user's prefs. -->
+            <Host Name="AEFT" Port="8089"/>
+        </HostList>
+    </Extension>
+</ExtensionList>

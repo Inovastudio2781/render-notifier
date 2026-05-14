@@ -1,0 +1,102 @@
+#!/bin/bash
+# postinstall — runs after the .pkg places the plugin payload in a staging
+# location. Copies the plugin into the installing user's Adobe CEP
+# extensions folder and enables PlayerDebugMode so After Effects loads
+# unsigned extensions (a CEP affordance, official since CEP 4).
+#
+# After install completes, AE only needs to be restarted — the plugin will
+# auto-appear under Window → Extensions → Axis Render Notifier.
+#
+# pkg installs run as root; macOS sets $USER to the user who launched the
+# installer. We use that to find their home, chown installed files back to
+# them, and write PlayerDebugMode into their user prefs.
+set -euo pipefail
+
+LOG="/tmp/axis-render-notifier-install.log"
+exec >>"$LOG" 2>&1
+echo "----"
+echo "$(date)  postinstall start"
+echo "USER=$USER  HOME=$HOME  pwd=$(pwd)"
+
+# Resolve the installing user (not root).
+INSTALL_USER="${USER:-$(stat -f '%Su' /dev/console 2>/dev/null || echo "")}"
+if [[ -z "$INSTALL_USER" || "$INSTALL_USER" == "root" ]]; then
+  echo "ERROR: cannot determine installing user (USER='$USER')"
+  exit 1
+fi
+
+INSTALL_HOME=$(/usr/bin/dscl . -read "/Users/$INSTALL_USER" NFSHomeDirectory 2>/dev/null | awk '{print $2}')
+if [[ -z "$INSTALL_HOME" ]]; then
+  INSTALL_HOME=$(eval echo "~$INSTALL_USER")
+fi
+echo "INSTALL_USER=$INSTALL_USER  INSTALL_HOME=$INSTALL_HOME"
+
+# ----------------------------------------------------------------------
+# 1) Copy the plugin into Adobe's CEP extensions folder
+# ----------------------------------------------------------------------
+EXTENSION_NAME="AxisRenderNotifier"
+SRC="/usr/local/share/axis-render-notifier"
+DEST="$INSTALL_HOME/Library/Application Support/Adobe/CEP/extensions/$EXTENSION_NAME"
+
+if [[ ! -d "$SRC" ]]; then
+  echo "ERROR: staging not found at $SRC"
+  exit 1
+fi
+
+if [[ -e "$DEST" ]]; then
+  echo "Removing prior install at $DEST"
+  rm -rf "$DEST"
+fi
+
+mkdir -p "$(dirname "$DEST")"
+cp -R "$SRC" "$DEST"
+
+# The folder we copied is named "axis-render-notifier" (from staging). Move
+# to the canonical EXTENSION_NAME so AE picks it up cleanly. (`cp -R src dest`
+# copies CONTENTS into dest when dest doesn't exist, so this should already
+# be correct — but we set ownership next regardless.)
+chown -R "$INSTALL_USER:staff" "$DEST"
+chmod -R u+rwX "$DEST"
+
+# Drop a marker file
+echo "Axis Render Notifier installed $(date)" > "$DEST/.installed"
+chown "$INSTALL_USER:staff" "$DEST/.installed"
+
+echo "✓ Plugin installed to $DEST"
+
+# ----------------------------------------------------------------------
+# 2) Enable PlayerDebugMode for ALL CSXS versions on this machine.
+#
+# PlayerDebugMode=1 tells the Adobe CEP runtime to accept unsigned
+# extensions. It's a documented user-level preference. We set it for
+# CSXS 9..12 to cover every AE host from 2018 through 2026+.
+#
+# This is non-destructive: we only flip the single key per plist. Other
+# Adobe CEP plugins on the system continue to work normally.
+# ----------------------------------------------------------------------
+PREFS_DIR="$INSTALL_HOME/Library/Preferences"
+mkdir -p "$PREFS_DIR"
+chown "$INSTALL_USER:staff" "$PREFS_DIR" 2>/dev/null || true
+
+for v in 9 10 11 12; do
+  plist="$PREFS_DIR/com.adobe.CSXS.$v.plist"
+  # Set the key. `defaults write` creates the plist if it doesn't exist.
+  /usr/bin/sudo -u "$INSTALL_USER" /usr/bin/defaults write "com.adobe.CSXS.$v" PlayerDebugMode -string "1" 2>/dev/null \
+    || /usr/bin/defaults write "$PREFS_DIR/com.adobe.CSXS.$v" PlayerDebugMode -string "1"
+  if [[ -f "$plist" ]]; then
+    chown "$INSTALL_USER:staff" "$plist"
+    echo "✓ PlayerDebugMode=1 set in com.adobe.CSXS.$v.plist"
+  fi
+done
+
+# Force the cfprefsd daemon to re-read the plists. Otherwise running AE
+# instances might be caching the old values.
+/usr/bin/sudo -u "$INSTALL_USER" /usr/bin/killall cfprefsd 2>/dev/null || true
+
+# ----------------------------------------------------------------------
+# 3) Clean up the staging copy in /usr/local
+# ----------------------------------------------------------------------
+rm -rf "$SRC"
+
+echo "$(date)  postinstall done"
+exit 0

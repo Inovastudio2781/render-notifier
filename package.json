@@ -1,0 +1,33 @@
+{
+  "name": "axis-render-notifier",
+  "version": "1.0.0",
+  "description": "After Effects UXP panel that pings you when renders finish, on the channel of your choice.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test/watcher.test.mjs",
+    "test:ntfy": "node test/test-ntfy-real.mjs",
+    "lint": "node --check src/index.js && for f in src/**/*.js; do node --check \"$f\" || exit 1; done",
+    "bundle": "node_modules/.bin/esbuild cep-plugin/client/index.js --bundle --format=iife --target=chrome90 --outfile=cep-plugin/client/bundle.js",
+    "package": "bash scripts/package.sh",
+    "installer": "bash installer/build-pkg.sh",
+    "install-dev": "bash scripts/dev-install-mac.sh",
+    "uninstall-dev": "bash scripts/dev-uninstall-mac.sh",
+    "doctor": "bash scripts/doctor.sh"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "after-effects",
+    "uxp",
+    "render-queue",
+    "notifications",
+    "axis"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

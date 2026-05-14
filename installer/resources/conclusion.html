@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      font: 13px -apple-system, "SF Pro Text", system-ui, sans-serif;
+      color: #1a1a1a;
+      margin: 22px 28px;
+      line-height: 1.55;
+    }
+    h1 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #E5383B;
+      margin: 0 0 4px;
+      font-weight: 800;
+    }
+    .tag {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: #8a8a92;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 14px 0 4px;
+      letter-spacing: -0.005em;
+    }
+    p { margin: 0 0 8px; }
+    ol {
+      margin: 4px 0 12px 18px;
+      padding: 0;
+    }
+    ol li { margin-bottom: 3px; }
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      background: #f2f2f5;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .ok {
+      background: #ecfdf5;
+      border-left: 2px solid #16a34a;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Installed.</h1>
+  <div class="tag">welcome to axis</div>
+
+  <div class="ok">
+    Axis Render Notifier is installed in your After Effects UXP plugins folder.
+  </div>
+
+  <h2>To open the panel</h2>
+  <ol>
+    <li>Launch After Effects (24.0 or newer).</li>
+    <li><code>Window → Extensions (UXP) → Axis Render Notifier</code></li>
+    <li>The panel docks on the right side. Drag it where you want.</li>
+  </ol>
+
+  <h2>First-time setup</h2>
+  <ol>
+    <li>Pick a channel (ntfy.sh is the easiest — no account needed).</li>
+    <li>Click <strong>CONFIGURE</strong>, paste your topic or webhook URL.</li>
+    <li>Toggle the channel on.</li>
+    <li>Hit <strong>SEND TEST NOTIFICATION</strong> to confirm everything works.</li>
+  </ol>
+
+  <h2>If the panel doesn't appear</h2>
+  <p>The plugin is installed, but UXP discovery sometimes needs the Adobe UXP Developer Tool to register it. Install it from <code>developer.adobe.com</code>, click <strong>Add Plugin</strong>, point at the plugin's <code>manifest.json</code>, then <strong>Load</strong>. (See INSTALL.md.)</p>
+</body>
+</html>

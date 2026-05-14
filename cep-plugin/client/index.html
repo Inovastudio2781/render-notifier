@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self' 'unsafe-inline' 'unsafe-eval';
+                   connect-src 'self' https:;
+                   img-src 'self' data:;
+                   style-src 'self' 'unsafe-inline';" />
+    <title>Axis Render Notifier</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="root" class="panel" aria-label="Axis Render Notifier"></main>
+    <!-- CSInterface must load before our bundle so the global is available. -->
+    <script src="lib/CSInterface.js"></script>
+    <!-- bundle.js is produced by esbuild from index.js + the ES module tree.
+         CEP/CEF on file:// is flaky with native <script type="module">, so we
+         ship a single IIFE bundle instead (the same pattern ANALOGIC and
+         Animation Composer use). Rebuild via:  npm run bundle  -->
+    <script src="bundle.js"></script>
+  </body>
+</html>
